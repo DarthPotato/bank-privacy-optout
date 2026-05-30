@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U.S. Bank Privacy Opt-Out Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:       #0d0f0e;
+    --surface:  #141716;
+    --border:   #2a2e2b;
+    --accent:   #b5ff6e;
+    --accent2:  #6effd0;
+    --text:     #e8eae6;
+    --muted:    #7a8078;
+    --danger:   #ff6e6e;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 64px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  .subtitle a {
+    color: var(--accent2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── EXPLAINER BOX ── */
+  .explainer {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 0 40px;
+  }
+
+  .explainer-inner {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .explainer-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .explainer-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .explainer-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── UNIVERSAL SECTION ── */
+  .universal-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 40px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .universal-card {
+    border: 1px solid var(--accent);
+    background: rgba(181,255,110,0.04);
+    padding: 24px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px 40px;
+  }
+
+  .universal-card .name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 200px;
+  }
+
+  .universal-card .desc {
+    font-size: 13px;
+    color: var(--muted);
+    flex: 1 1 280px;
+  }
+
+  .num {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ── MAIN TABLE ── */
+  .main-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 40px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .filter-bar input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 8px 14px;
+    flex: 1 1 220px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .filter-bar input:focus { border-color: var(--accent); }
+  .filter-bar input::placeholder { color: var(--muted); }
+
+  .count-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    border-bottom: 2px solid var(--border);
+  }
+
+  thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 14px;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    animation: fadeRow 0.4s ease both;
+  }
+
+  @keyframes fadeRow {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+  tbody td {
+    padding: 14px 14px;
+    vertical-align: middle;
+  }
+
+  td.institution {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    min-width: 170px;
+  }
+
+  td.phone .num {
+    font-size: 0.97rem;
+  }
+
+  td.note {
+    font-size: 12.5px;
+    color: var(--muted);
+    max-width: 260px;
+  }
+
+  td.updated {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  td.online a {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--accent2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+  .tag-broker { background: rgba(110,255,208,0.1); color: var(--accent2); }
+  .tag-bank   { background: rgba(181,255,110,0.1); color: var(--accent); }
+  .tag-card   { background: rgba(255,110,110,0.12); color: var(--danger); }
+
+  .hidden { display: none; }
+
+  /* ── CAVEAT SECTION ── */
+  .caveats {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 52px auto 0;
+    padding: 0 40px;
+  }
+
+  .caveat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .caveat-card {
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+    background: var(--surface);
+  }
+
+  .caveat-card .caveat-head {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--danger);
+    margin-bottom: 8px;
+  }
+
+  .caveat-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── CONTRIBUTE ── */
+  .contribute {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 40px;
+  }
+
+  .contribute-box {
+    border: 1px dashed var(--border);
+    padding: 28px 32px;
+  }
+
+  .contribute-box h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .contribute-box p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .contribute-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 60px auto 0;
+    padding: 24px 40px 40px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    header, .explainer, .main-section, .caveats, .contribute, footer,
+    .universal-section { padding: 0 18px; }
+    header { padding-top: 40px; padding-bottom: 32px; }
+    td.note, td.updated, td.online { display: none; }
+    thead th.th-note, thead th.th-updated, thead th.th-online { display: none; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">GLBA § Regulation P — Consumer Privacy Rights</div>
+  <h1>U.S. Bank<br><em>Privacy Opt-Out</em><br>Directory</h1>
+  <p class="subtitle">
+    Every major U.S. bank and financial institution is required by federal law
+    to give you a phone number to limit sharing of your personal data.
+    Almost nobody knows these numbers exist. Now you do. —
+    <a href="https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/privacy-notices/">CFPB source</a>
+  </p>
+</header>
+
+<div class="explainer">
+  <div class="explainer-inner">
+    <div class="explainer-item">
+      <span class="explainer-label">What this is</span>
+      <p class="explainer-text">Under the Gramm-Leach-Bliley Act, financial companies must let you opt out of certain data sharing with affiliates and nonaffiliates. These are the direct phone numbers and online portals to do it.</p>
+    </div>
+    <div class="explainer-item">
+      <span class="explainer-label">What it limits</span>
+      <p class="explainer-text">You can typically stop: (1) affiliates using your creditworthiness data, (2) affiliates marketing to you, and sometimes (3) nonaffiliate marketing. Everyday operational sharing cannot be stopped.</p>
+    </div>
+    <div class="explainer-item">
+      <span class="explainer-label">How to use this</span>
+      <p class="explainer-text">Call the number for each institution you have an account with. Have your account number ready. Opt-outs are generally permanent until you cancel or your relationship ends.</p>
+    </div>
+    <div class="explainer-item">
+      <span class="explainer-label">Sources</span>
+      <p class="explainer-text">All numbers sourced directly from each institution's official GLBA Consumer Privacy Notice PDF or privacy portal. Notice revision date is listed for each entry.</p>
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSAL OPT-OUT -->
+<div class="universal-section">
+  <p class="section-label">Universal — All Institutions</p>
+  <div class="universal-card">
+    <div>
+      <div class="name">Pre-Screened Credit &amp; Insurance Offers</div>
+      <p class="explainer-text" style="font-size:13px;color:var(--muted);margin-top:4px;">Stops Equifax, Experian, Innovis &amp; TransUnion from selling your name to pre-approval mailers. 5-year or permanent option. Visit OptOutPrescreen.com for permanent version.</p>
+    </div>
+    <div>
+      <span class="num">1-888-567-8688</span>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;">optoutprescreen.com</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN TABLE -->
+<div class="main-section">
+  <p class="section-label" style="margin-top:48px;">By Institution</p>
+
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="Search institution..." oninput="filterTable()">
+    <span class="count-label" id="countLabel"></span>
+  </div>
+
+  <table id="optoutTable">
+    <thead>
+      <tr>
+        <th>Institution</th>
+        <th>Opt-Out Phone</th>
+        <th class="th-note">Notes</th>
+        <th class="th-online">Online Portal</th>
+        <th class="th-updated">Notice Rev.</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr>
+        <td class="institution">Wells Fargo <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-528-8460</span></td>
+        <td class="note">Covers all Wells Fargo U.S. consumer bank entities</td>
+        <td class="online"><a href="https://www.wellsfargo.com/privacy-security" target="_blank">wellsfargo.com/privacy-security</a></td>
+        <td class="updated">Apr 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">JPMorgan Chase <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-868-8618</span></td>
+        <td class="note">Covers Chase Bank N.A., Chase Insurance Agency, J.P. Morgan Securities</td>
+        <td class="online"><a href="https://chase.com/privacypreferences" target="_blank">chase.com/privacypreferences</a></td>
+        <td class="updated">Dec 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Bank of America <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-341-5000</span></td>
+        <td class="note">Covers BofA and Merrill entities. Opt-out lasts 5 yrs for phone/mail</td>
+        <td class="online"><a href="https://bankofamerica.com/privacy" target="_blank">bankofamerica.com/privacy</a></td>
+        <td class="updated">2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Citibank — Banking <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-214-0017</span></td>
+        <td class="note">Checking, savings, mortgage accounts. TTY: 711</td>
+        <td class="online"><a href="https://citi.com/privacy" target="_blank">citi.com/privacy</a></td>
+        <td class="updated">Jul 2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Citibank — Credit Cards <span class="tag tag-card">card</span></td>
+        <td class="phone"><span class="num">1-877-640-3983</span></td>
+        <td class="note">Citi credit cards only. Also: call number on back of card. TTY: 711</td>
+        <td class="online"><a href="https://citi.com/privacy" target="_blank">citi.com/privacy</a></td>
+        <td class="updated">Apr 2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Capital One <span class="tag tag-card">card</span></td>
+        <td class="phone"><span class="num">1-888-817-2970</span></td>
+        <td class="note">Covers Capital One N.A. Note: Discover products have separate numbers below</td>
+        <td class="online"><a href="https://capitalone.com/privacy" target="_blank">capitalone.com/privacy</a></td>
+        <td class="updated">Sep 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">U.S. Bank <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-800-872-2657</span></td>
+        <td class="note">Covers all U.S. Bank N.A. consumer accounts</td>
+        <td class="online"><a href="https://usbank.com/privacy" target="_blank">usbank.com/privacy</a></td>
+        <td class="updated">2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">TD Bank <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-937-1050</span></td>
+        <td class="note">TD Bank checking/savings/loans</td>
+        <td class="online"><a href="https://tdbank.com/Privacy" target="_blank">tdbank.com/Privacy</a></td>
+        <td class="updated">Jul 2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">TD Auto Finance <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-837-2115</span></td>
+        <td class="note">TD Auto Finance is a separate division with its own notice</td>
+        <td class="online"><a href="https://tdbank.com/Privacy" target="_blank">tdbank.com/Privacy</a></td>
+        <td class="updated">Jul 2024</td>
+      </tr>
+
+      <tr>
+        <td class="institution">PNC Bank <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-800-762-2118</span></td>
+        <td class="note">Also accessible via PNC Online Banking under Privacy Preferences</td>
+        <td class="online"><a href="https://pnc.com/privacy" target="_blank">pnc.com/privacy</a></td>
+        <td class="updated">Jun 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Truist Bank <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-888-800-3420</span></td>
+        <td class="note">Covers Truist Bank, Regional Acceptance Corp., Sheffield Financial, Truist Advisory Services</td>
+        <td class="online"><a href="https://privacycenter.truist.com" target="_blank">privacycenter.truist.com</a></td>
+        <td class="updated">Jan 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Ally Bank <span class="tag tag-bank">bank</span></td>
+        <td class="phone"><span class="num">1-800-204-2197</span></td>
+        <td class="note">Have full account number + zip code ready. Auto: 1-888-925-2559; Invest: 1-855-880-2559</td>
+        <td class="online"><a href="https://ally.com/privacy" target="_blank">ally.com/privacy</a></td>
+        <td class="updated">Jan 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Charles Schwab <span class="tag tag-broker">broker</span></td>
+        <td class="phone"><span class="num">1-877-812-1817</span></td>
+        <td class="note">Covers Schwab & Co., Schwab Bank SSB, TD Ameritrade entities. Outside U.S.: +1-415-667-8400</td>
+        <td class="online"><a href="https://schwab.com/privacy" target="_blank">schwab.com/privacy</a></td>
+        <td class="updated">Jul 2023</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Fidelity Investments <span class="tag tag-broker">broker</span></td>
+        <td class="phone"><span class="num">1-800-343-3548</span></td>
+        <td class="note">Covers Fidelity Brokerage, Fidelity Bank, Fidelity Funds, Strategic Advisers, and related entities</td>
+        <td class="online"><a href="https://fidelity.com/privacy" target="_blank">fidelity.com/privacy</a></td>
+        <td class="updated">Jun 2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Vanguard <span class="tag tag-broker">broker</span></td>
+        <td class="phone"><span class="num">1-877-662-7447</span></td>
+        <td class="note">Note: Vanguard does not share for affiliates/nonaffiliates to market — limited opt-out available</td>
+        <td class="online"><a href="https://investor.vanguard.com/privacy-center" target="_blank">investor.vanguard.com/privacy-center</a></td>
+        <td class="updated">Sep 2023</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Discover — Credit Cards <span class="tag tag-card">card</span></td>
+        <td class="phone"><span class="num">1-800-225-5202</span></td>
+        <td class="note">Discover is now a division of Capital One N.A. Both opt-outs recommended if you have both</td>
+        <td class="online"><a href="https://discover.com/privacy-statement" target="_blank">discover.com/privacy-statement</a></td>
+        <td class="updated">2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Discover — Personal Loans <span class="tag tag-card">card</span></td>
+        <td class="phone"><span class="num">1-877-256-2632</span></td>
+        <td class="note">Separate notice from Discover credit cards</td>
+        <td class="online"><a href="https://discover.com/privacy-statement" target="_blank">discover.com/privacy-statement</a></td>
+        <td class="updated">2025</td>
+      </tr>
+
+      <tr>
+        <td class="institution">Discover — Student Loans <span class="tag tag-card">card</span></td>
+        <td class="phone"><span class="num">1-800-788-3368</span></td>
+        <td class="note">Still provided by Discover Bank; separate from Capital One acquisition products</td>
+        <td class="online"><a href="https://discover.com/privacy-statement" target="_blank">discover.com/privacy-statement</a></td>
+        <td class="updated">2025</td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- CAVEATS -->
+<div class="caveats" style="margin-top:52px;">
+  <p class="section-label">Important Limitations</p>
+  <div class="caveat-grid">
+    <div class="caveat-card">
+      <div class="caveat-head">What You Cannot Stop</div>
+      <p>Banks can always share your data for everyday operational purposes: processing transactions, responding to court orders, reporting to credit bureaus, and routine account maintenance. The GLBA opt-out does not apply to these.</p>
+    </div>
+    <div class="caveat-card">
+      <div class="caveat-head">Numbers Change</div>
+      <p>These numbers are sourced from official privacy notices but can change. Always verify against the institution's current GLBA privacy notice, which they're required to make available. The revision date is listed for each entry.</p>
+    </div>
+    <div class="caveat-card">
+      <div class="caveat-head">Separate Products = Separate Calls</div>
+      <p>An opt-out for your Citibank checking account does not cover your Citi credit card. Each product line may have its own privacy notice and opt-out. Read each notice carefully.</p>
+    </div>
+    <div class="caveat-card">
+      <div class="caveat-head">State Protections May Be Stronger</div>
+      <p>California and Vermont residents have additional automatic protections — many banks will automatically restrict sharing for accounts with addresses in those states. Check your bank's state-specific disclosures.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRIBUTE -->
+<div class="contribute">
+  <div class="contribute-box">
+    <h3>Missing an institution? Found an outdated number?</h3>
+    <p>
+      This list is open-source and community-maintained. 
+      To add a bank, verify the current number directly from the institution's official GLBA Consumer Privacy Notice PDF — 
+      usually found at <code style="color:var(--accent);font-size:12px;">institution.com/privacy</code> — 
+      then open a pull request or issue on GitHub with the source link and notice revision date.
+      <br><br>
+      For American Express main cards, Morgan Stanley, Goldman Sachs Marcus, and other institutions not yet listed, 
+      their numbers are product-specific — locate the relevant GLBA notice at <a href="https://americanexpress.com/us/privacy-center/" target="_blank">americanexpress.com/us/privacy-center</a> 
+      or the respective institution's privacy page.
+    </p>
+  </div>
+</div>
+
+<footer>
+  <span>bank-privacy-optout · Open source · Not affiliated with any institution listed</span>
+  <span>Sources: Official GLBA Consumer Privacy Notices · Last compiled May 2026</span>
+</footer>
+
+<script>
+  function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#optoutTable tbody tr');
+    let visible = 0;
+    rows.forEach(r => {
+      const text = r.textContent.toLowerCase();
+      const show = text.includes(q);
+      r.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    document.getElementById('countLabel').textContent =
+      q ? `${visible} result${visible !== 1 ? 's' : ''}` : `${visible} institutions`;
+  }
+
+  // init count
+  filterTable();
+
+  // stagger row animations on load
+  document.querySelectorAll('#optoutTable tbody tr').forEach((r, i) => {
+    r.style.animationDelay = `${i * 40}ms`;
+  });
+</script>
+</body>
+</html>
