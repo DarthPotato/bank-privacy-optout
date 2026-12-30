@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bankprivacy.yilmazk.com/sitemap.xml
